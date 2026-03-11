@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    --primary: 152 45% 28%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 150 20% 95%;
+    --secondary-foreground: 152 45% 28%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 152 35% 92%;
+    --accent-foreground: 152 45% 25%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 152 45% 28%;
+
+    --radius: 0.375rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 220 20% 10%;
+    --sidebar-primary: 152 45% 28%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 152 35% 92%;
+    --sidebar-accent-foreground: 152 45% 25%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 152 45% 28%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 220 20% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 220 20% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 152 45% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 152 30% 20%;
+    --accent-foreground: 152 45% 70%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 152 45% 40%;
+
+    --sidebar-background: 220 20% 8%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 152 45% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 152 30% 20%;
+    --sidebar-accent-foreground: 152 45% 70%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 152 45% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Print styles for A4 invoices */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* Invoice specific styles */
+.invoice-container {
+  font-family: 'Inter', 'Roboto', 'Open Sans', Arial, sans-serif;
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+.business-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.business-tagline {
+  font-size: 8px;
+  font-weight: 400;
+}
+
+.header-info {
+  font-size: 8px;
+}
+
+.invoice-title {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.invoice-meta {
+  font-size: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.invoice-meta > div {
+  width: 48%;
+}
+
+.items-table {
+  font-size: 8px;
+  border-collapse: collapse;
+}
+
+.items-table th {
+  font-weight: 600;
+  text-align: left;
+  padding: 4px 3px;
+}
+
+.items-table td {
+  padding: 4px 3px;
+}
+
+.total-table {
+  font-size: 8px;
+}
+
+.total-table td {
+  padding: 4px 3px;
+}
+
+.total-table .grand-total td {
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.amount-words {
+  font-size: 8px;
+}
+
+.footer {
+  font-size: 7px;
+}
+
+.invoice-heading {
+  font-size: 9px;
+}
+
+.invoice-body {
+  font-size: 8px;
+}
+
+.invoice-footer {
+  font-size: 7px;
+}
+
+.text-invoice-body {
+  font-size: 8px;
+}
+
+.text-invoice-footer {
+  font-size: 7px;
+}
